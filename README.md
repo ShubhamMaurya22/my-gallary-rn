@@ -1,97 +1,89 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📸 My Gallery: A Secure & Feature-Rich Image Gallery Application
 
-# Getting Started
+**My Gallery** is a modern, cross-platform mobile application designed to securely store and showcase user-uploaded images. Built using **React Native CLI** and backed by **Google Firebase**, it provides a seamless user experience from secure authentication to advanced image management.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## ✨ Project Highlights & Bonus Tasks Completed
 
-## Step 1: Start Metro
+This project successfully integrates several complex features, demonstrating proficiency in React Native, Redux, and Firebase.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+| Feature | Status | Implementation Details |
+| :--- | :--- | :--- |
+| **Firebase Integration** | ✅ Completed | Utilized **Firestore** for data persistence (user profiles, image metadata) and **Firebase Storage** for secure image hosting. |
+| **Dark Mode** | ✅ Completed | Fully implemented across **all screens**, allowing users to toggle between Light and Dark themes for better accessibility and experience. |
+| **Local Search/Filter** | ✅ Completed | Implemented fast, client-side searching based on **image captions**, filtering the local Redux state for optimal performance. |
+| **React Native CLI** | ✅ Completed | Built using the CLI environment for full control and confidence in delivering native features, contrasting with initial plans for Expo. |
+| **APK Generation** | ✅ Completed | Release APK successfully generated for Android distribution. |
+| **Voice Caption** | ❌ Not Working | Voice-to-Text functionality for captions was attempted but could not be finalized within the scope, remaining a known area for future enhancement. |
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## 🚀 Application Flow & Architecture
 
-```sh
-# Using npm
-npm start
+The application follows a secure and logical flow designed for both new and returning users.
 
-# OR using Yarn
-yarn start
-```
+### 1. Initial Access & Authentication
 
-## Step 2: Build and run your app
+| Screen | User Status | Description |
+| :--- | :--- | :--- |
+| **Login Screen** | New/Existing | User initiates login via **Google Sign-In (Email Selection)**, providing a secure, familiar authentication method. |
+| **Confirm Details Screen** | **New User** | If the selected email is not found in Firestore, the user is navigated here. They set their **unique username** and can upload or select a **profile image** (defaulting to their Google profile picture). |
+| **Home Screen** | **Existing User** | If the user profile exists in Firestore, they bypass the details screen and are **navigated directly to the Home Screen** for quick access. |
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 2. Core Functionality
 
-### Android
+Once logged in, the user is presented with the Home Screen, which displays a **two-column grid** of their uploaded images.
 
-```sh
-# Using npm
-npm run android
+* **Home Screen (Image Management)**:
+    * Displays all user images fetched from Firestore.
+    * Images are rendered in an efficient two-column grid using `FlatList`.
+    * Features a **Search Bar** to quickly filter images by caption.
+* **Add Image Screen**:
+    * Users can select or capture new images using the device's **Camera or Gallery**.
+    * They can provide a text-based **caption** for the image. *(Note: Voice-based captioning is planned but currently non-functional.)*
+    * The image is uploaded to **Firebase Storage**, and its metadata (URI, caption, userId) is stored in **Firestore**.
+* **View Image Screen**:
+    * Tapping an image navigates the user to a full-screen view.
+    * **Options Bar** at the bottom allows:
+        * **Share**: Native sharing functionality to share the image URI.
+        * **Info**: Opens a modal showing detailed metadata (date, time, etc.).
+        * **Delete**: Triggers a confirmation modal and handles image deletion from **both Firestore and Firebase Storage**.
 
-# OR using Yarn
-yarn android
-```
+### 3. Logout
 
-### iOS
+* A dedicated **Logout button** is provided to securely sign the user out of the application and Firebase Auth session.
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## ⚙️ Technical Stack
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+* **Framework**: React Native CLI
+* **State Management**: Redux Toolkit (RTK)
+* **Database**: Google Firebase (Firestore & Storage)
+* **Authentication**: Firebase Authentication (Google Sign-In)
+* **Styling**: `StyleSheet` with custom responsive utility functions.
+* **Key Libraries**: `@react-native-firebase/*`, `react-native-share`, `react-native-snackbar`.
 
-```sh
-bundle install
-```
+## 🧑‍💻 Note on Development & Time Management
 
-Then, and every time you update your native dependencies, run:
+It is important to note that this project was completed in my free time, outside of the demanding 7-8 hour daily commitment to my current internship role. This time constraint influenced the development choices, specifically the decision to switch from Expo to the **React Native CLI**. I chose the CLI environment because I am more confident in my ability to implement complex native features and deliver a reliable, finished product, including the challenging bonus tasks, within the available development window. This decision allowed for the successful implementation of the core features and the mentioned bonuses.
 
-```sh
-bundle exec pod install
-```
+## 📦 Installation & Setup
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+1.  **Clone the Repository:**
+    ```bash
+    git clone [Your Repository URL]
+    cd My_Gallary
+    ```
+2.  **Install Dependencies:**
+    ```bash
+    npm install 
+    # or
+    yarn install
+    ```
+3.  **Firebase Setup:**
+    * Create a Firebase project and enable **Authentication (Google)** and **Firestore**.
+    * Download the `google-services.json` file and place it in the `android/app` directory.
+4.  **Run the Application:**
+    ```bash
+    # Start Metro Bundler
+    npm start
+    
+    # Run on Android (from project root)
+    npx react-native run-android
+    ```
